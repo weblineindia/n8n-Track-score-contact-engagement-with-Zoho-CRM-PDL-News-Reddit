@@ -1,159 +1,183 @@
+
 # Track and Score Contact Engagement with Zoho CRM, PDL, News & Reddit
 
-This workflow automatically monitors new or updated **Zoho CRM Contacts**, enriches them using **People Data Labs (PDL)**, checks public mention activity across **news platforms and Reddit**, calculates an overall engagement score, updates CRM fields, and optionally creates a Deal when engagement is high — helping sales, SDRs, and marketing teams spot influential or highly visible contacts early. :contentReference[oaicite:1]{index=1}
+This workflow automatically monitors **new or updated Zoho CRM Contacts**, enriches them with **People Data Labs (PDL)**, tracks public mentions across **news platforms and Reddit**, calculates an overall **engagement score**, updates CRM fields, and optionally creates a **Deal** when engagement is high.
+
+It helps sales, SDR, and marketing teams identify influential or highly visible contacts early—without manual research.
 
 ---
 
 ## 🚀 Quick Start – Instant Setup
 
-1. Import this workflow JSON into your **n8n** instance. :contentReference[oaicite:2]{index=2}
+1. Import the workflow JSON into your **n8n** instance.
 2. Add credentials for:
-   - **Zoho CRM OAuth2**
-   - **People Data Labs (PDL) API Key**
-   - **GNews API Key** for news mentions :contentReference[oaicite:3]{index=3}
-3. Configure a **Zoho CRM webhook** in **Contacts** module to trigger on _create_ and _update_ events. :contentReference[oaicite:4]{index=4}
-4. Ensure your Zoho CRM has the following custom fields on the **Contacts** module:
-   - `Social_Profiles`
-   - `Engagement_Score`
-   - `Mentions_Counts`
-   - `Social_Status` :contentReference[oaicite:5]{index=5}
-5. Update or create a Contact to trigger the workflow and watch enrichment and scoring fire! :contentReference[oaicite:6]{index=6}
+
+   * **Zoho CRM (OAuth2)**
+   * **People Data Labs (PDL) API Key**
+   * **GNews API Key**
+3. Configure a **Zoho CRM webhook** in the **Contacts** module to trigger on **Create** and **Update** events.
+4. Ensure the following custom fields exist in Zoho CRM → **Contacts**:
+
+   * `Social_Profiles`
+   * `Engagement_Score`
+   * `Mentions_Counts`
+   * `Social_Status`
+5. Create or update a Contact to trigger the workflow and see enrichment and scoring in action.
 
 ---
 
 ## 🔍 What It Does
 
-This automation turns your Zoho CRM into an engagement intelligence engine by:
+This automation turns Zoho CRM into an **engagement intelligence system** by:
 
-- Listening to contact creation or updates in Zoho CRM via webhook. :contentReference[oaicite:7]{index=7}
-- Enriching contact records with verified digital profiles (LinkedIn, Twitter, Facebook, GitHub, etc.) using **PDL**. :contentReference[oaicite:8]{index=8}
-- Checking public visibility — such as news mentions via **GNews** and discussions or mentions on **Reddit**. :contentReference[oaicite:9]{index=9}
-- Combining these signals into an **Engagement Score** that reflects visibility and influence. :contentReference[oaicite:10]{index=10}
-- Updating Zoho CRM with all enrichment and engagement data. :contentReference[oaicite:11]{index=11}
-- Optionally creating a **Deal** when engagement crosses a defined threshold — alerting your team to hot prospects. :contentReference[oaicite:12]{index=12}
+* Listening to contact creation or updates via Zoho CRM webhooks
+* Enriching contacts with verified social and digital profiles using **PDL**
+* Tracking public visibility through:
 
-This helps teams prioritize high‑engagement contacts and act faster on public signals without manual research. :contentReference[oaicite:13]{index=13}
+  * **News mentions** (via GNews)
+  * **Reddit discussions and appearances**
+* Calculating a unified **Engagement Score** based on visibility signals
+* Updating Zoho CRM contact records with enrichment and scoring data
+* Automatically creating a **Deal** when engagement crosses a defined threshold
+
+This enables faster prioritization and smarter outreach based on real-world signals.
 
 ---
 
 ## 🎯 Who’s It For
 
-- **B2B sales teams & SDRs** wanting to find highly visible contacts. :contentReference[oaicite:14]{index=14}
-- **CRM administrators** who want automated enrichment and scoring. :contentReference[oaicite:15]{index=15}
-- **Marketing analysts** tracking brand and executive mentions online. :contentReference[oaicite:16]{index=16}
-- **Growth teams** prioritizing public‑facing prospects. :contentReference[oaicite:17]{index=17}
-- Anyone looking to automate **lead scoring and visibility tracking** without spreadsheets. :contentReference[oaicite:18]{index=18}
+* **B2B sales teams & SDRs** prioritizing high-visibility contacts
+* **CRM administrators** automating enrichment and scoring
+* **Marketing and growth teams** tracking public mentions
+* **PR or brand teams** monitoring executive or influencer exposure
+* Anyone replacing manual research with automated intelligence
 
 ---
 
 ## 🧩 Requirements
 
-| Tool                               | Purpose                            |
-| ---------------------------------- | ---------------------------------- |
-| **n8n**                            | Workflow automation                |
-| **Zoho CRM**                       | Source contact and scoring updates |
-| **People Data Labs (PDL) API Key** | Contact social profile enrichment  |
-| **GNews API Key**                  | News mention tracking              |
-| **Internet Access**                | Needed for external API calls      |
+| Tool                       | Purpose                                |
+| -------------------------- | -------------------------------------- |
+| **n8n**                    | Workflow automation                    |
+| **Zoho CRM**               | Contact source and scoring destination |
+| **People Data Labs (PDL)** | Contact enrichment & social profiles   |
+| **GNews API**              | News mention tracking                  |
+| **Internet Access**        | Required for external APIs             |
 
-Zoho CRM must have these custom Contact fields set up:
+### Required Zoho CRM Contact Fields
 
-- `Social_Profiles`
-- `Engagement_Score`
-- `Mentions_Counts`
-- `Social_Status` :contentReference[oaicite:19]{index=19}
+* `Social_Profiles`
+* `Engagement_Score`
+* `Mentions_Counts`
+* `Social_Status`
 
 ---
 
 ## ⚙️ Setup & Workflow Details
 
-### 1. Import and Credentials
+### 1. Import & Credentials
 
-- Import the workflow into n8n. :contentReference[oaicite:20]{index=20}
-- Connect Zoho OAuth2 for all Zoho CRM nodes. :contentReference[oaicite:21]{index=21}
-- Add your PDL API key in the HTTP header `x-api-key`. :contentReference[oaicite:22]{index=22}
-- Add the GNews API key in the GNews node query parameter `apikey`. :contentReference[oaicite:23]{index=23}
+* Import the workflow into n8n
+* Connect **Zoho CRM OAuth2** for all Zoho nodes
+* Add the **PDL API key** as an HTTP header:
+
+  ```
+  x-api-key: YOUR_PDL_API_KEY
+  ```
+* Add the **GNews API key** as a query parameter:
+
+  ```
+  apikey=YOUR_GNEWS_API_KEY
+  ```
+
+---
 
 ### 2. Configure Zoho CRM Webhook
 
-In Zoho CRM Developer Space → Webhooks:
+In **Zoho CRM → Developer Space → Webhooks**:
 
-- Module: **Contacts**
-- URL: `https://YOUR-N8N-URL/webhook/zoho-crm-new-contact`
-- Method: **POST**
-- Trigger: **Create + Update** :contentReference[oaicite:24]{index=24}
+* **Module:** Contacts
+* **Method:** POST
+* **Trigger:** Create + Update
+* **Webhook URL:**
 
-Test by modifying a Contact to trigger enrichment and scoring. :contentReference[oaicite:25]{index=25}
+  ```
+  https://YOUR-N8N-URL/webhook/zoho-crm-new-contact
+  ```
 
-### 3. Engagement Score Logic
-
-The workflow combines signals from:
-
-- Verified social profiles
-- News mentions count
-- Reddit appearances
-- Additional signals you define (like sentiment or volume) :contentReference[oaicite:26]{index=26}
-
-A score threshold can be set (default ≥ 200) to govern high‑engagement outcomes like **Deal creation**. :contentReference[oaicite:27]{index=27}
+Test by creating or updating a Contact record.
 
 ---
 
-## 🛠 Customize Nodes & Scoring
+### 3. Engagement Scoring Logic
 
-| Node                   | What You Can Customize                                           |
-| ---------------------- | ---------------------------------------------------------------- | --------------------------------------- |
-| **Engagement Scoring** | Adjust weights for likes, comments, mentions, and news relevance |
-| **IF High Engagement** | Change the threshold (e.g., ≥ 200) for hot contact               |
-| **Deal Creation**      | Customize Deal name, stage, pipeline mapping                     |
-| **Social Profiles**    | Extend with more networks (TikTok, Instagram, etc.)              |
-| **Notes / Mentions**   | Modify notes to include full mention breakdown                   | :contentReference[oaicite:28]{index=28} |
+The engagement score is calculated using signals such as:
+
+* Presence of verified social profiles
+* Number of news mentions
+* Reddit discussion volume
+* Any additional signals you choose to add (sentiment, frequency, recency)
+
+A configurable threshold (default: **≥ 200**) determines whether the workflow automatically creates a **Deal**.
 
 ---
 
-## ➕ Add‑Ons / Optional Enhancements
+## 🛠 Customization Options
 
-| Feature                   | Benefit                                            |
-| ------------------------- | -------------------------------------------------- | --------------------------------------- |
-| **Slack Notifications**   | Real‑time alerts for contacts exceeding thresholds |
-| **Google Sheets Logging** | Trend analytics on engagement over time            |
-| **Scheduled Re‑Scans**    | Periodic re‑enrichment for updated mentions        |
-| **UTM Tracking**          | Monitor marketing signal impact                    |
-| **AI Sentiment Scoring**  | Prioritize positive vs negative media attention    | :contentReference[oaicite:29]{index=29} |
+| Node / Section            | What You Can Customize                              |
+| ------------------------- | --------------------------------------------------- |
+| **Engagement Scoring**    | Adjust weights for news, Reddit, and social signals |
+| **High Engagement Check** | Change score threshold for hot contacts             |
+| **Deal Creation**         | Customize deal name, stage, pipeline, and owner     |
+| **Social Profiles**       | Extend enrichment to more platforms                 |
+| **CRM Notes**             | Add detailed mention or scoring breakdown           |
+
+---
+
+## ➕ Optional Enhancements
+
+| Enhancement               | Benefit                                       |
+| ------------------------- | --------------------------------------------- |
+| **Slack Notifications**   | Real-time alerts for high-engagement contacts |
+| **Google Sheets Logging** | Track engagement trends over time             |
+| **Scheduled Re-Scans**    | Periodic re-enrichment of existing contacts   |
+| **AI Sentiment Analysis** | Prioritize positive vs negative exposure      |
+| **Dashboards**            | Visualize engagement scores and spikes        |
 
 ---
 
 ## 💡 Use Case Examples
 
-1. **Automatic lead prioritization** — Score contacts and route high‑engagement ones to your SDRs. :contentReference[oaicite:30]{index=30}
-2. **Brand or executive monitoring** — See when key contacts appear in major news. :contentReference[oaicite:31]{index=31}
-3. **Influencer detection** — Identify contacts with social media buzz worth outreach. :contentReference[oaicite:32]{index=32}
-4. **PR opportunity alerts** — Detect sudden news spikes and act fast. :contentReference[oaicite:33]{index=33}
-5. **CRM enrichment automation** — Replace manual research with API‑driven enrichment. :contentReference[oaicite:34]{index=34}
+1. **Automatic lead prioritization** – Route high-engagement contacts to SDRs
+2. **Executive monitoring** – Detect when key contacts appear in news
+3. **Influencer discovery** – Identify contacts with growing public buzz
+4. **PR opportunity alerts** – Act quickly on sudden visibility spikes
+5. **CRM enrichment automation** – Replace manual research completely
 
 ---
 
-## 🧯 Troubleshooting Guide
+## 🧯 Troubleshooting
 
-| Issue                    | Possible Cause                    | Solution                            |
-| ------------------------ | --------------------------------- | ----------------------------------- | --------------------------------------- |
-| Workflow not triggering  | Zoho CRM webhook misconfigured    | Check webhook URL, trigger settings |
-| No social profiles found | Contact no known public footprint | Test with widely visible profiles   |
-| Deal not created         | Engagement score too low          | Lower the score threshold           |
-| HTTP 401 or API errors   | Invalid or expired credentials    | Reconnect Zoho / PDL / GNews keys   |
-| Reddit search empty      | Rate limiting or keyword mismatch | Add retry logic & adjust keywords   | :contentReference[oaicite:35]{index=35} |
+| Issue                    | Possible Cause                    | Solution                                  |
+| ------------------------ | --------------------------------- | ----------------------------------------- |
+| Workflow not triggering  | Webhook misconfiguration          | Verify URL and trigger settings           |
+| No social profiles found | Limited public footprint          | Test with known public figures            |
+| Deal not created         | Score below threshold             | Lower the engagement threshold            |
+| API errors (401/403)     | Invalid or expired keys           | Reconnect Zoho, PDL, or GNews credentials |
+| Reddit results empty     | Rate limiting or keyword mismatch | Add retries or adjust keywords            |
 
 ---
 
 ## 🤝 Need Help?
 
-This workflow is built by **WeblineIndia n8n automation developers**.
+This workflow is built by **WeblineIndia n8n automation experts**.
 
 We can help you:
 
-- Deploy this workflow in production
-- Integrate additional CRM or intelligence sources
-- Add dashboards, alerts, or reporting
-- Build custom scoring or scoring pipelines
-- Scale the logic for enterprise needs :contentReference[oaicite:36]{index=36}
+* Deploy this workflow in production
+* Add more enrichment or intelligence sources
+* Build advanced scoring models
+* Create dashboards and alerts
+* Scale the workflow for enterprise use
 
-Contact us for expert automation support!
+Reach out to build smarter, data-driven CRM automations 🚀
