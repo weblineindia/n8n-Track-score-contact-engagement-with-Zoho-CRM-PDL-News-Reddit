@@ -9,7 +9,7 @@ It helps sales, SDR, and marketing teams identify influential or highly visible 
 
 ## 🚀 Quick Start – Instant Setup
 
-1. Import the workflow JSON into your **n8n** instance.
+1. Import the workflow JSON into your **[n8n account](https://n8n.partnerlinks.io/om1efg2qgvwi)**.
 2. Add credentials for:
 
    * **Zoho CRM (OAuth2)**
